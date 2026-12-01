@@ -29,4 +29,6 @@ jobs:
     secrets:
       MAVEN_REPO_USERNAME: ${{ secrets.MAVEN_REPO_USERNAME }}
       MAVEN_REPO_API_KEY: ${{ secrets.MAVEN_REPO_API_KEY }}
+      APP_ID: ${{ secrets.OMRS_RELEASE_BOT_APP_ID }}
+      APP_PRIVATE_KEY: ${{ secrets.OMRS_RELEASE_BOT_PRIVATE_KEY }}
       BOT_PAT: ${{ secrets.BOT_PAT }}
