@@ -17,6 +17,10 @@ package org.openmrs.module.idgen.validator;
  * A IdentifierValidator based on the Luhn Mod-N Algorithm
  * This allows alphanumeric characters, excluding 0,1,2,5,8,B,I,O,Q,S,Z
  * See http://en.wikipedia.org/wiki/Luhn_mod_N_algorithm
+ * 
+ * Because it has an odd number of base characters, this misses some single-character errors. It is kept
+ * as it is so that existing identifiers stay valid. For new identifiers, use
+ * {@link StrictLuhnMod25IdentifierValidator}.
  */
 public class LuhnMod25IdentifierValidator extends LuhnModNIdentifierValidator {
 	
