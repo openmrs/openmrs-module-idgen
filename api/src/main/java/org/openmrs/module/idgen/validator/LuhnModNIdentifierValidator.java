@@ -114,7 +114,7 @@ public abstract class LuhnModNIdentifierValidator implements IdentifierValidator
 			factor = (factor == 2) ? 1 : 2;
 	 
 			// Sum the digits as expressed in base "n"
-			addend = (addend / mod) + (addend % mod);
+			addend = reduceAddend(addend, mod);
 			sum += addend;
 		}
 	 
@@ -152,10 +152,23 @@ public abstract class LuhnModNIdentifierValidator implements IdentifierValidator
 			factor = (factor == 2) ? 1 : 2;
 		 
 			// Sum the digits as expressed in base "n"
-			addend = (addend / mod) + (addend % mod);
+			addend = reduceAddend(addend, mod);
 			sum += addend;
 		}
 		int remainder = sum % mod;
 		return (remainder == 0);
+	}
+	
+	/**
+	 * Reduces a weighted code point before it is added to the sum. By default this adds its two digits in
+	 * base "mod", as the Luhn Mod-N algorithm does. That only catches every single-character error when
+	 * "mod" is even: with an odd number of base characters, two characters can give the same value.
+	 * 
+	 * @param addend the code point multiplied by its factor
+	 * @param mod the number of base characters
+	 * @return the value to add to the sum
+	 */
+	protected int reduceAddend(int addend, int mod) {
+		return (addend / mod) + (addend % mod);
 	}
 }
